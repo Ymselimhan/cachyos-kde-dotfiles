@@ -1,0 +1,17 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Nova"
+            }
+        ],
+        "Category": "Graphics",
+        "Description": "iNiR tarzı sol üst dikey Japonca tipografi (夏の記憶)",
+        "Icon": "preferences-desktop-font",
+        "Id": "com.nova.inir.jp",
+        "Name": "Nova iNiR Japonca Tipografi",
+        "Version": "1.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

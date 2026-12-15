@@ -1,0 +1,13 @@
+{
+  "KPlugin": {
+    "Authors": [{ "Name": "Nova" }],
+    "Category": "System Information",
+    "Description": "Mini Sistem Kaynakları ve Sıcaklık cam kartı",
+    "Icon": "speedometer",
+    "Id": "com.nova.inir.sysmon",
+    "Name": "Nova Sistem & Sıcaklık",
+    "Version": "1.0"
+  },
+  "KPackageStructure": "Plasma/Applet",
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

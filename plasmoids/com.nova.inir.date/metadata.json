@@ -1,0 +1,13 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [{"Name": "Nova"}],
+        "Category": "Date and Time",
+        "Description": "iNiR tarzı büyük duvar kağıdı tarih widget'ı",
+        "Icon": "view-calendar",
+        "Id": "com.nova.inir.date",
+        "Name": "Nova iNiR Tarih",
+        "Version": "1.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

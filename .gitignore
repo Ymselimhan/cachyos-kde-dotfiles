@@ -1,0 +1,23 @@
+# Secrets & environment files
+.env
+.env.*
+*.env
+*.key
+*.pem
+*secret*
+*token*
+*credentials*
+
+# Python & caches
+__pycache__/
+*.py[cod]
+*.pyo
+.cache/
+
+# OS & editor junk
+.DS_Store
+*~
+*.swp
+*.swo
+*.bak
+*.orig

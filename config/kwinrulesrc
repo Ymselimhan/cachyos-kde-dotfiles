@@ -1,0 +1,24 @@
+[General]
+Order=nova-systemsettings-transparency,nova-steam-game-focus
+
+[nova-steam-game-focus]
+Description=Steam & Oyun Odak Koruma (Masaustune Dusme Engeli)
+fsplevel=4
+fsplevelrule=2
+minimize=false
+minimizerule=2
+types=1
+wmclass=steam_app_.*|gamescope|.*\\.exe
+wmclasscomplete=false
+wmclassmatch=3
+
+[nova-systemsettings-transparency]
+Description=Sistem Ayarlari Seffaflik (Prizde)
+opacityactive=86
+opacityactiverule=2
+opacityinactive=82
+opacityinactiverule=2
+types=1
+wmclass=systemsettings
+wmclasscomplete=false
+wmclassmatch=2

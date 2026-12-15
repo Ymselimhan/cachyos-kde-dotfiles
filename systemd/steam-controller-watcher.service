@@ -1,0 +1,13 @@
+[Unit]
+Description=Auto-exit Steam Big Picture when physical controller disconnects
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 %h/.local/bin/steam-controller-watcher.py
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=graphical-session.target

@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# Steam auto-cleanup launcher wrapper for KDE Plasma / Wayland (CachyOS)
+
+IS_RUNNING=0
+if pgrep -x steamwebhelper >/dev/null 2>&1; then
+    IS_RUNNING=1
+elif pgrep -f "ubuntu12_32/steam" >/dev/null 2>&1; then
+    IS_RUNNING=1
+fi
+
+if [ "$IS_RUNNING" -eq 0 ]; then
+    # Steam is not actually running; clean up any lingering orphans & stale locks
+    pkill -9 -f "steamrt64/steam -child-update-ui" 2>/dev/null || true
+    pkill -9 -f "srt-logger.*Steam/logs" 2>/dev/null || true
+    rm -f "$HOME/.steam/steam.pid" "$HOME/.steam/steam.pipe" "$HOME/.local/share/Steam/steam.pid" "$HOME/.local/share/Steam/steam.pipe" 2>/dev/null || true
+
+    # Launch Steam in a detached systemd user scope so KDE's transient app-steam@.service
+    # does NOT kill Steam's cgroup when SteamRT re-execs (code 67 / status 141).
+    if [[ "${1:-}" == steam://open/* ]] || [ $# -eq 0 ]; then
+        systemd-run --user --scope --collect --quiet /usr/lib/steam/steam >/dev/null 2>&1 &
+    else
+        systemd-run --user --scope --collect --quiet /usr/lib/steam/steam "$@" >/dev/null 2>&1 &
+    fi
+    exit 0
+fi
+
+# Steam is already running: forward URI or raise window cleanly
+if [ $# -gt 0 ]; then
+    /usr/lib/steam/steam "$@" >/dev/null 2>&1 &
+else
+    /usr/lib/steam/steam steam://open/main >/dev/null 2>&1 &
+fi
+exit 0

@@ -1,0 +1,17 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Nova"
+            }
+        ],
+        "Category": "System Information",
+        "Description": "iNiR tarzı sağ üst kontrol merkezi ve hızlı ayarlar paneli",
+        "Icon": "configure",
+        "Id": "com.nova.inir.sidebar.right",
+        "Name": "Nova iNiR Sağ Kontrol Merkezi",
+        "Version": "1.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

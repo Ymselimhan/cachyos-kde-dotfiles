@@ -1,0 +1,13 @@
+{
+  "KPlugin": {
+    "Authors": [{ "Name": "Nova" }],
+    "Category": "Date and Time",
+    "Description": "Nextcloud CalDAV ajanda ve görevler cam kartı",
+    "Icon": "view-calendar",
+    "Id": "com.nova.inir.agenda",
+    "Name": "Nova Ajanda & Görevler",
+    "Version": "1.0"
+  },
+  "KPackageStructure": "Plasma/Applet",
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

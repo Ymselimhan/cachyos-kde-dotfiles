@@ -1,0 +1,13 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [{"Name": "Nova"}],
+        "Category": "System Information",
+        "Description": "Bağlı tüm cihazların (Laptop, Xbox/oyun kolları, telefon, saat, tablet, kulaklık) canlı pil yüzdeleri",
+        "Icon": "battery",
+        "Id": "com.nova.inir.batteries",
+        "Name": "Nova iNiR Cihaz Pilleri",
+        "Version": "1.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

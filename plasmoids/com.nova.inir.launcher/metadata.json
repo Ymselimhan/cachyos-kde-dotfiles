@@ -1,0 +1,20 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Nova"
+            }
+        ],
+        "Category": "Application Launchers",
+        "Description": "iNiR tarzı sol üst cam uygulama başlatıcı ve hızlı arama",
+        "Icon": "org.cachyos.hello",
+        "Id": "com.nova.inir.launcher",
+        "Name": "Nova iNiR Başlatıcı",
+        "Version": "1.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-Provides": [
+        "org.kde.plasma.launchermenu"
+    ]
+}

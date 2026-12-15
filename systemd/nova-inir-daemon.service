@@ -1,0 +1,11 @@
+[Unit]
+Description=Nova iNiR KDE Plasma 6 Widgets Bridge Daemon
+After=graphical-session.target pipewire.service
+
+[Service]
+ExecStart=/usr/bin/python3 %h/.local/bin/nova-inir-daemon.py
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

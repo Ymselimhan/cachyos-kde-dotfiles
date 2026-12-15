@@ -1,0 +1,13 @@
+{
+  "KPlugin": {
+    "Authors": [{ "Name": "Nova" }],
+    "Category": "Multimedia",
+    "Description": "Üst bar altından aşağı doğru sarkan canlı ses dalgası",
+    "Icon": "audio-volume-high",
+    "Id": "com.nova.inir.visualizer.top",
+    "Name": "Nova Üst Ses Dalgası",
+    "Version": "1.0"
+  },
+  "KPackageStructure": "Plasma/Applet",
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

@@ -1,0 +1,165 @@
+#!/usr/bin/env -S python3 -u
+import json
+import os
+import subprocess
+import sys
+import time
+
+WALLPAPER_FILE = os.path.expanduser("~/.config/kde-material-you-colors/current_wallpaper")
+LAST_WALL_PATH = ""
+LAST_OUTPUT_SYNC_TS = 0.0
+
+
+def sync_mismatched_outputs(target_path):
+    global LAST_OUTPUT_SYNC_TS
+    if not target_path or not os.path.exists(target_path):
+        return
+    now = time.time()
+    if now - LAST_OUTPUT_SYNC_TS < 1.5:
+        return
+    LAST_OUTPUT_SYNC_TS = now
+    try:
+        out = subprocess.check_output(
+            ["/usr/bin/skwd-helm", "outputs", "--json"],
+            text=True,
+            stderr=subprocess.DEVNULL,
+            timeout=3,
+        )
+        outputs = json.loads(out).get("outputs", [])
+        for o in outputs:
+            name = o.get("name")
+            cur_path = o.get("path") or o.get("current") or ""
+            if name and o.get("connected", True) and cur_path != target_path:
+                print(f"Instant hotplug sync: {name} -> {target_path}", flush=True)
+                subprocess.Popen(
+                    ["/usr/bin/skwd-helm", "apply", target_path, "-o", name],
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL,
+                )
+    except Exception as e:
+        print(f"Hotplug sync error: {e}", flush=True)
+
+def update_wallpaper(path):
+    if not path:
+        return
+    orig_path = os.path.expanduser(path.strip())
+    path = orig_path
+
+    # Always try to use the webp thumbnail (static or video) for faster processing
+    basename = os.path.basename(path).rsplit(".", 1)[0]
+    for sub in ("thumbs", "video-thumbs"):
+        thumb_path = os.path.expanduser(f"~/.cache/skwd-wall-v2/{sub}/{basename}.webp")
+        if os.path.exists(thumb_path):
+            path = thumb_path
+            break
+    else:
+        ext = os.path.splitext(path)[1].lower()
+        if ext in (".mp4", ".webm", ".mkv", ".mov", ".avi") and os.path.exists(path):
+            fallback_img = "/tmp/skwd-video-thumb.jpg"
+            res = subprocess.run(
+                ["ffmpeg", "-y", "-ss", "00:00:01", "-i", path, "-vframes", "1", "-q:v", "3", fallback_img],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+            if res.returncode == 0 and os.path.exists(fallback_img):
+                path = fallback_img
+
+    # Sync KDE Lock Screen (kscreenlockerrc) with full-res image (or video frame)
+    lock_img = orig_path if os.path.splitext(orig_path)[1].lower() in (".jpg", ".jpeg", ".png", ".webp") and os.path.exists(orig_path) else path
+    if os.path.exists(lock_img):
+        uri = "file://" + lock_img
+        for key in ("Image", "PreviewImage"):
+            subprocess.run(
+                ["kwriteconfig6", "--file", os.path.expanduser("~/.config/kscreenlockerrc"),
+                 "--group", "Greeter", "--group", "Wallpaper", "--group", "org.kde.image", "--group", "General",
+                 "--key", key, uri],
+                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+            )
+        subprocess.run(
+            ["kwriteconfig6", "--file", os.path.expanduser("~/.config/kscreenlockerrc"),
+             "--group", "Greeter", "--group", "Wallpaper", "--group", "org.kde.image", "--group", "General",
+             "--key", "FillMode", "2"],
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        )
+
+    if os.path.exists(path):
+        os.makedirs(os.path.dirname(WALLPAPER_FILE), exist_ok=True)
+        with open(WALLPAPER_FILE, "w", encoding="utf-8") as f:
+            f.write(path + "\n")
+
+        # Clear any manual color override in config.conf to restore UI
+        conf_file = os.path.expanduser("~/.config/kde-material-you-colors/config.conf")
+        if os.path.exists(conf_file):
+            with open(conf_file, "r", encoding="utf-8") as f:
+                lines = f.readlines()
+            
+            with open(conf_file, "w", encoding="utf-8") as f:
+                for line in lines:
+                    if line.startswith("color="):
+                        f.write("color=\n")
+                    else:
+                        f.write(line)
+            
+            # Touch config file to ensure watcher triggers immediately
+            os.utime(conf_file, None)
+
+def main():
+    # If a path was passed as argument directly
+    if len(sys.argv) > 1 and sys.argv[1]:
+        update_wallpaper(sys.argv[1])
+        return
+
+    global LAST_WALL_PATH
+    # Initialize last known wallpaper from active output
+    try:
+        cur_out = subprocess.check_output(
+            ["/usr/bin/skwd-helm", "current"], text=True, stderr=subprocess.DEVNULL, timeout=3
+        ).strip().splitlines()
+        if cur_out:
+            parts = cur_out[0].split("\t", 1)
+            if len(parts) == 2 and parts[1].strip():
+                LAST_WALL_PATH = os.path.expanduser(parts[1].strip())
+    except Exception:
+        pass
+
+    # Start watching skwd-helm events
+    proc = subprocess.Popen(
+        ["/usr/bin/skwd-helm", "watch"],
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True
+    )
+    for line in iter(proc.stdout.readline, ''):
+        if not line:
+            print("Received EOF from skwd-helm watch")
+            break
+        print(f"Read: {line.strip()}")
+        try:
+            msg = json.loads(line)
+            event = msg.get("event")
+            data = msg.get("data", {})
+            if event == "skwd.wall.applied":
+                path = data.get("path")
+                print(f"Applied: {path}")
+                if path:
+                    LAST_WALL_PATH = os.path.expanduser(path.strip())
+                    update_wallpaper(path)
+            elif event == "skwd.wall.outputs_changed":
+                outputs = data.get("outputs", [])
+                if len(outputs) > 1 and LAST_WALL_PATH:
+                    sync_mismatched_outputs(LAST_WALL_PATH)
+            elif event == "skwd.wall.theme_done":
+                # If iris or matugen produced a source thumbnail
+                source = data.get("source")
+                print(f"Theme done source: {source}")
+                if source and os.path.exists(source):
+                    update_wallpaper(source)
+        except Exception as e:
+            print(f"Error parsing: {e}")
+
+    proc.wait()
+    if proc.returncode != 0:
+        sys.exit(proc.returncode)
+
+if __name__ == "__main__":
+    main()

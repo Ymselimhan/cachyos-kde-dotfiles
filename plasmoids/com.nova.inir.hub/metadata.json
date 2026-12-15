@@ -1,0 +1,13 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [{"Name": "Nova"}],
+        "Category": "System Information",
+        "Description": "iNiR tarzı üst bar açılır cam Dashboard (Müzik, CPU/GPU/RAM/Batarya, Hava)",
+        "Icon": "dashboard-show",
+        "Id": "com.nova.inir.hub",
+        "Name": "Nova iNiR Hub",
+        "Version": "1.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

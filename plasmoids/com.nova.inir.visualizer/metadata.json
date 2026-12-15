@@ -1,0 +1,13 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [{"Name": "Nova"}],
+        "Category": "Multimedia",
+        "Description": "iNiR tarzı duvar kağıdı renginde tam genişlik ses spektrumu",
+        "Icon": "audio-volume-high",
+        "Id": "com.nova.inir.visualizer",
+        "Name": "Nova iNiR Ses Spektrumu",
+        "Version": "1.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

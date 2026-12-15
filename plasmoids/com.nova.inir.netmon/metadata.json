@@ -1,0 +1,13 @@
+{
+  "KPlugin": {
+    "Authors": [{ "Name": "Nova" }],
+    "Category": "System Information",
+    "Description": "Mini Ağ Trafiği (İndirme & Yükleme) cam kartı",
+    "Icon": "network-wireless-connected-100",
+    "Id": "com.nova.inir.netmon",
+    "Name": "Nova Ağ Trafiği",
+    "Version": "1.0"
+  },
+  "KPackageStructure": "Plasma/Applet",
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

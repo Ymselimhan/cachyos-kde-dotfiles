@@ -1,0 +1,13 @@
+[Unit]
+Description=Bridge between Skwd Wall and KDE Material You Colors
+After=skwd-walld.service
+PartOf=skwd-walld.service
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/skwd-material-you-bridge
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=default.target

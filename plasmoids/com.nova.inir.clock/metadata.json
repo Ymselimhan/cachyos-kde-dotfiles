@@ -1,0 +1,13 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [{"Name": "Nova"}],
+        "Category": "Date and Time",
+        "Description": "iNiR tarzı sağ alt cam saat ve saniye halkası",
+        "Icon": "preferences-system-time",
+        "Id": "com.nova.inir.clock",
+        "Name": "Nova iNiR Saat",
+        "Version": "1.0"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# ==============================================================================
+# Antigravity Crash Diagnostic Tool (Omarchy Style)
+# ==============================================================================
+
+export PATH="$HOME/.local/bin:$HOME/bin:/usr/local/bin:$PATH"
+cd "$HOME" || exit 1
+
+AGY_BIN="$HOME/.local/bin/agy"
+
+PID="${1}"
+if [ -z "$PID" ]; then
+    INFO=$(coredumpctl info -n 1 --no-pager 2>&1)
+else
+    INFO=$(coredumpctl info "$PID" --no-pager 2>&1)
+fi
+
+if [ $? -ne 0 ] || [ -z "$INFO" ] || echo "$INFO" | grep -qi "no match"; then
+    notify-send -a "Antigravity" -i dialog-information "Antigravity Çökme Tanısı" "İncelenecek bir çökme (coredump) kaydı bulunamadı."
+    exit 1
+fi
+
+EXE=$(echo "$INFO" | grep -E "^\s*Executable:" | awk '{print $2}')
+SIG=$(echo "$INFO" | grep -E "^\s*Signal:" | sed 's/^[ \t]*Signal:[ \t]*//')
+
+PROMPT="Aşağıda Linux systemd-coredump tarafından yakalanan bir çökme raporu (stack trace / backtrace) yer alıyor.
+
+Uygulama: $EXE
+Sinyal: $SIG
+
+Lütfen bu raporu analiz et:
+1. Çökmenin temel sebebi nedir? (Hangi fonksiyon, kütüphane, bellek taşması / segfault / assert patlamış?)
+2. Bu duruma ne sebep olmuş olabilir?
+3. Çözüm veya geçici düzeltme için sistemde ne yapılabilir?
+
+--- ÇÖKME RAPORU (COREDUMP) ---
+$INFO"
+
+exec alacritty --class agy_agent -T "Antigravity Çökme Analizi" -e "$AGY_BIN" --dangerously-skip-permissions -i "$PROMPT"
