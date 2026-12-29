@@ -2,7 +2,13 @@
 
 # CachyOS + KDE Plasma 6 — Nova Glass Dotfiles
 
-Material You dinamik tema, özel **Nova iNiR** cam (glassmorphism) plasmoid'leri, özelleştirilmiş kilit/çıkış ekranları ve oyun/masaüstü yardımcı servislerini içeren **CachyOS (Arch Linux) + KDE Plasma 6 (Wayland)** yapılandırma paketi.
+![Sürüm](https://img.shields.io/badge/s%C3%BCr%C3%BCm-v1.1.0-9CD1C6)
+
+Material You dinamik tema, özel **Nova iNiR** cam (glassmorphism) plasmoid'leri, çoklu monitör senkronlu **Nova Glass** SDDM giriş ekranı, özelleştirilmiş kilit/çıkış ekranları ve oyun/masaüstü yardımcı servislerini içeren **CachyOS (Arch Linux) + KDE Plasma 6 (Wayland)** yapılandırma paketi.
+
+### `v1.1.0` Yenilikleri
+- **SDDM Nova Glass Çift Monitör Senkronizasyonu (`sddm/nova-glass/`):** SDDM'nin ortak `ThemeConfig` (`QQmlPropertyMap`) nesnesi üzerinden iki monitör arasında anlık şifre, göster/gizle, kullanıcı ve oturum senkronizasyonu + aktif monitör otomatik odaklama.
+- **Takılmasız Açılış Duvar Kağıdı ve Material You (`systemd/`, `bin/skwd-material-you-bridge`):** `skwd-walld` artık `org.kde.plasmashell` D-Bus üzerinde hazır olana kadar bekler; `kde-material-you-colors` çift tema yenilemesini önlemek için `skwd-walld` sonrasında başlar ve köprü çift event'leri debounce ile süzer.
 
 > **Mahremiyet ve Güvenlik:** Bu depo **hiçbir** şifre, token, API anahtarı, özel IP veya kişisel kimlik bilgisi içermez. Hava durumu konumu, Nextcloud CalDAV ve uzak sunucu durumu gibi isteğe bağlı entegrasyonlar yalnızca ortam değişkenleri veya `.gitignore` ile hariç tutulan yerel `.env` dosyaları üzerinden yapılandırılır.
 

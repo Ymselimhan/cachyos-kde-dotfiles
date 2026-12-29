@@ -1,0 +1,13 @@
+[SddmGreeterTheme]
+Name=Nova Glass
+Description=Material You buzlu cam efektli modern giriş ekranı (Nova Glass kilit ve güç ekranıyla uyumlu)
+Author=Nova
+Copyright=(c) 2026 Nova
+License=GPL-2.0-or-later
+Type=sddm-theme
+Version=1.0
+MainScript=Main.qml
+ConfigFile=theme.conf
+Theme-Id=nova-glass
+Theme-API=2.0
+QtVersion=6

@@ -7,6 +7,8 @@ import time
 
 WALLPAPER_FILE = os.path.expanduser("~/.config/kde-material-you-colors/current_wallpaper")
 LAST_WALL_PATH = ""
+LAST_UPDATED_ORIG = ""
+LAST_UPDATED_TS = 0.0
 LAST_OUTPUT_SYNC_TS = 0.0
 
 
@@ -40,9 +42,15 @@ def sync_mismatched_outputs(target_path):
         print(f"Hotplug sync error: {e}", flush=True)
 
 def update_wallpaper(path):
+    global LAST_UPDATED_ORIG, LAST_UPDATED_TS
     if not path:
         return
     orig_path = os.path.expanduser(path.strip())
+    now = time.time()
+    if orig_path == LAST_UPDATED_ORIG and (now - LAST_UPDATED_TS) < 5.0:
+        return
+    LAST_UPDATED_ORIG = orig_path
+    LAST_UPDATED_TS = now
     path = orig_path
 
     # Always try to use the webp thumbnail (static or video) for faster processing
@@ -87,21 +95,22 @@ def update_wallpaper(path):
         with open(WALLPAPER_FILE, "w", encoding="utf-8") as f:
             f.write(path + "\n")
 
-        # Clear any manual color override in config.conf to restore UI
+        # Clear any manual color override in config.conf only if set
         conf_file = os.path.expanduser("~/.config/kde-material-you-colors/config.conf")
         if os.path.exists(conf_file):
             with open(conf_file, "r", encoding="utf-8") as f:
                 lines = f.readlines()
-            
-            with open(conf_file, "w", encoding="utf-8") as f:
-                for line in lines:
-                    if line.startswith("color="):
-                        f.write("color=\n")
-                    else:
-                        f.write(line)
-            
-            # Touch config file to ensure watcher triggers immediately
-            os.utime(conf_file, None)
+            changed = False
+            new_lines = []
+            for line in lines:
+                if line.startswith("color=") and line.strip() != "color=":
+                    new_lines.append("color=\n")
+                    changed = True
+                else:
+                    new_lines.append(line)
+            if changed:
+                with open(conf_file, "w", encoding="utf-8") as f:
+                    f.writelines(new_lines)
 
 def main():
     # If a path was passed as argument directly
@@ -149,10 +158,11 @@ def main():
                 if len(outputs) > 1 and LAST_WALL_PATH:
                     sync_mismatched_outputs(LAST_WALL_PATH)
             elif event == "skwd.wall.theme_done":
-                # If iris or matugen produced a source thumbnail
+                # Only handle when an external theme backend actually produced a distinct source
+                backend = data.get("backend", "off")
                 source = data.get("source")
-                print(f"Theme done source: {source}")
-                if source and os.path.exists(source):
+                if backend != "off" and source and os.path.exists(source):
+                    print(f"Theme done source: {source}")
                     update_wallpaper(source)
         except Exception as e:
             print(f"Error parsing: {e}")

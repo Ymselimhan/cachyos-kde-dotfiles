@@ -2,7 +2,13 @@
 
 # CachyOS + KDE Plasma 6 — Nova Glass Dotfiles
 
-Custom **CachyOS (Arch Linux) + KDE Plasma 6 (Wayland)** desktop setup featuring Material You dynamic theming, custom **Nova iNiR** glassmorphic plasmoids, lockscreen/logout shell overrides, and quality-of-life gaming & desktop utilities.
+![Version](https://img.shields.io/badge/version-v1.1.0-9CD1C6)
+
+Custom **CachyOS (Arch Linux) + KDE Plasma 6 (Wayland)** desktop setup featuring Material You dynamic theming, custom **Nova iNiR** glassmorphic plasmoids, **Nova Glass** multi-monitor synced SDDM login theme, lockscreen/logout shell overrides, and quality-of-life gaming & desktop utilities.
+
+### What's New in `v1.1.0`
+- **SDDM Nova Glass Multi-Monitor Sync (`sddm/nova-glass/`):** Live password, show/hide toggle, user, and session synchronization across multiple monitors via SDDM's shared `ThemeConfig` (`QQmlPropertyMap`), plus automatic focus on active screen.
+- **Race-Free Wallpaper & Material You Boot (`systemd/`, `bin/skwd-material-you-bridge`):** `skwd-walld` waits for `org.kde.plasmashell` D-Bus readiness before applying wallpaper; `kde-material-you-colors` starts after `skwd-walld`; bridge deduplicates double events to eliminate boot stutter.
 
 > **Privacy & Security:** This repository contains **zero** secrets, tokens, API keys, private IPs, or personal credentials. Optional integrations (weather coordinates, Nextcloud CalDAV, remote host monitoring) are configured strictly via environment variables or local `.env` files excluded by `.gitignore`.
 
